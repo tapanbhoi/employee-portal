@@ -1,0 +1,13 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: employee-portal
+  namespace: employee-portal
+spec:
+  to:
+    kind: Service
+    name: employee-frontend
+  port:
+    targetPort: 80
+  tls:
+    termination: edge
